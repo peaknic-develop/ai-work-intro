@@ -3,6 +3,9 @@
 index_v1.html
 PEAKNIC_UIUX_HTML_Proposal_References*.html
 
+# 영상 원본(.mov). 페이지는 mp4 로 바꾼 것을 쓴다
+assets/video/*.mov
+
 # OS, 편집기
 Thumbs.db
 Desktop.ini
