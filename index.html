@@ -64,8 +64,8 @@ h1, h2, p, figure { margin: 0; }
 .sky-line { stroke: #ffe3d1; stroke-opacity: .245; stroke-width: 1.55; stroke-linecap: round; }
 .planet__core { fill: #fff; }
 .planet--aiw .planet__core { fill: var(--coral); }
-.planet text { fill: #fff; font-weight: 600; font-size: 14px; }
-.planet--aiw text { font-weight: 700; font-size: 18px; }
+.planet text { fill: #fff; font-weight: 600; font-size: 17px; text-anchor: middle; }
+.planet--aiw text { font-weight: 700; font-size: 22px; }
 .planet-hit {
   position: absolute; left: -70px; top: -70px; width: 140px; height: 140px; padding: 0; border: 0; border-radius: 50%;
   background: transparent; cursor: pointer; pointer-events: none; -webkit-tap-highlight-color: transparent;
@@ -191,19 +191,19 @@ h1, h2, p, figure { margin: 0; }
             <circle class="planet__glow" r="120.17" fill="url(#g-glow-a)"/>
             <circle r="39.77" fill="url(#g-halo-a)"/>
             <circle class="planet__core" r="19.97"/>
-            <text x="-53.56" y="49.46">UX 컨설팅</text>
+            <text x="0" y="52.3">UX 컨설팅</text>
           </g>
           <g class="planet" id="pl-brand">
             <circle class="planet__glow" r="109.25" fill="url(#g-glow-b)"/>
             <circle r="36.15" fill="url(#g-halo-b)"/>
             <circle class="planet__core" r="18.15"/>
-            <text x="-33.13" y="47.65">브랜딩</text>
+            <text x="0" y="50.5">브랜딩</text>
           </g>
           <g class="planet" id="pl-mkt">
             <circle class="planet__glow" r="109.25" fill="url(#g-glow-b)"/>
             <circle r="36.15" fill="url(#g-halo-b)"/>
             <circle class="planet__core" r="18.15"/>
-            <text x="-33.13" y="47.65">마케팅</text>
+            <text x="0" y="50.5">마케팅</text>
           </g>
         </g>
 
@@ -214,7 +214,7 @@ h1, h2, p, figure { margin: 0; }
           <circle class="planet__glow" r="218.49" fill="url(#g-glow-c)"/>
           <circle r="72.31" fill="url(#g-halo-c)"/>
           <circle class="planet__core" r="36.31"/>
-          <text x="-83.96" y="69.65">AI × Works</text>
+          <text x="0" y="73.3">AI × Works</text>
         </g>
       </svg>
 
@@ -408,7 +408,7 @@ h1, h2, p, figure { margin: 0; }
   };
 
   const SCENES = [['S0', 100], ['S1', 100], ['S2', 200], ['S3', 150]];
-  /* 키보드로 멈추는 지점(vh): 질문 / AI × Work 문구 / 도구 화면 5개 / 단계 점 / Data 층 / 완성 */
+  /* 키보드로 멈추는 지점(vh): 질문 / AI × Work 문구 / 도구 화면 5개 / 단계 점 / 업무 흐름 층과 화살표 / 완성 */
   const BEATS = [0, 100, 200, 400, 451, 490, 550];
   /* S1(100 ~ 200)은 화면이 그대로인 읽는 구간이라 키보드로는 건너뛴다 */
   const STILL = [100, 200];
@@ -423,9 +423,10 @@ h1, h2, p, figure { margin: 0; }
   const CAM = [-454.5, -175.5];
   const LINKS = [[0, 1], [1, 2], [2, 3], [3, 0]];
 
-  /* S3 에서 탑이 쌓이는 순서: 맨 아래 Data → 일정관리 → 업무 흐름. [시작, 끝]은 S3 진행률 */
-  const STACK = [[.34, .48], [.60, .72], [.72, .84]];
-  const DROP = 50;      // 층이 위에서 내려앉는 거리(px)
+  /* S3 에서 탑이 나오는 순서: 맨 위 업무 흐름 → 일정관리 → 맨 아래 Data. [시작, 끝]은 S3 진행률 */
+  const STACK = [[.34, .48], [.60, .72], [.72, .86]];
+  const FLOW = .45;     // 업무 흐름 층이 놓인 뒤 단계 사이 화살표가 그려지기 시작하는 때
+  const RISE = 50;      // 층이 아래에서 올라오는 거리(px)
   const LIFT = 130;     // 층이 쌓일 자리를 내려고 그림 전체가 올라가는 거리(px)
 
   const $ = (s, el = document) => el.querySelector(s);
@@ -483,12 +484,12 @@ h1, h2, p, figure { margin: 0; }
       const e = document.createElementNS(NS, 'circle');
       e.setAttribute('class', 'dot'); e.setAttribute('cx', cx); e.setAttribute('cy', cy); e.setAttribute('r', r); e.setAttribute('opacity', 0);
       host.appendChild(e);
-      DOTS.push({ e, o, d: .2 * rnd(), ...drifter(name === 'bg' ? 4 : 6, 13) });
+      DOTS.push({ e, o, d: .2 * rnd(), ...drifter(name === 'bg' ? 14 : 22, 11) });
     }
   }
   PLANETS.forEach(p => {
     p.g = $('#pl-' + p.id); p.glow = $('.planet__glow', p.g); p.label = $('text', p.g);
-    Object.assign(p, drifter(7, 17));
+    Object.assign(p, drifter(11, 15));
   });
 
   /* ---------------------------------------------------------------- 조각 */
@@ -501,7 +502,7 @@ h1, h2, p, figure { margin: 0; }
     sky: $('#sky'), skyFar: $('#sky-far'), skyNear: $('#sky-near'), dotsAiw: $('#dots-aiw'),
     links: $$('#sky-lines line'), spread: $('#spread'), hit: $('#planet-hit'),
     fig: $('#fig'), band: $('#band'),
-    layers: [$('#layer3'), $('#layer2'), $('#layer1')],
+    layers: [$('#layer1'), $('#layer2'), $('#layer3')],
     tools: $$('.tool'), tool3d: $('#tool3d'), pillar3d: $('#pillar-3d'),
     pillars: $$('#pillars line').map(l => ({ l, y1: +l.getAttribute('y1'), y2: +l.getAttribute('y2') })),
     markers: $$('#markers .marker').map(g => ({ g, x: +g.dataset.x, y: +g.dataset.y, shadow: $('.marker__shadow', g) })),
@@ -604,8 +605,8 @@ h1, h2, p, figure { margin: 0; }
     const k3d = range(p2, .88, .94);                   // 3D 아이콘 생성은 AI 배너 생성에 딸려 나온다
     vis(el.tool3d, k3d); vis(el.pillar3d, k3d);
 
-    /* ---- S3: 도구 화면 다음에 단계 점이 나오고, 탑이 맨 아래 층부터 쌓인다 */
-    el.fig.style.translate = `0 ${(-LIFT * sine(range(p3, .04, .5))).toFixed(1)}px`;
+    /* ---- S3: 도구 화면 다음에 단계 점이 나오고, 탑이 맨 위 층부터 차례로 나온다 */
+    el.fig.style.translate = `0 ${(-LIFT * sine(range(p3, .04, .84))).toFixed(1)}px`;
     for (let i = 0; i < 5; i++) {                      // 기둥이 위 → 아래로 그려지고 끝에 점이 켜진다(조사부터)
       const pl = el.pillars[i], k = inOut(range(p3, .02 + i * .035, .12 + i * .035));
       pl.l.setAttribute('y2', lerp(pl.y1, pl.y2, k).toFixed(2));
@@ -613,22 +614,22 @@ h1, h2, p, figure { margin: 0; }
       const m = el.markers[i], pop = back(range(p3, .115 + i * .035, .195 + i * .035));
       at(m.g, m.x, m.y, Math.max(0, pop));
       vis(m.g, pop > 0 ? 1 : 0);
-      vis(m.shadow, range(p3, STACK[2][1] - .04, STACK[2][1] + .02));      // 맨 위 층이 놓이면 그림자가 생긴다
+      vis(m.shadow, range(p3, STACK[0][1] - .04, STACK[0][1] + .02));      // 맨 위 층이 놓이면 그림자가 생긴다
     }
     let dataDy = 0;
-    STACK.forEach(([a, b], i) => {                     // 층이 위에서 내려와 아래 층에 얹힌다
-      const dy = -DROP * (1 - out(range(p3, a, b)));
-      if (i === 0) dataDy = dy;
+    STACK.forEach(([a, b], i) => {                     // 층이 아래에서 올라와 위 층 밑에 놓인다
+      const dy = RISE * (1 - out(range(p3, a, b)));
+      if (i === 2) dataDy = dy;
       at(el.layers[i], 0, dy);
       vis(el.layers[i], range(p3, a, a + (b - a) * .55));
     });
-    el.dtitles.forEach((e, i) => { vis(e, range(p3, .40 + i * .02, .48 + i * .02)); shiftY(e, dataDy); });
-    el.chips.forEach((e, i) => fadeUp(e, range(p3, .44 + i * .03, .54 + i * .03), 20));
+    el.dtitles.forEach((e, i) => { vis(e, range(p3, .78 + i * .02, .86 + i * .02)); shiftY(e, dataDy); });
+    el.chips.forEach((e, i) => fadeUp(e, range(p3, .84 + i * .03, .94 + i * .03), 20));
     for (let i = 0; i < 4; i++) {                      // 단계 사이 화살표가 왼쪽 → 오른쪽으로 그려진다
-      const a = STACK[2][1] + i * .03;
-      draw(el.shafts[i], inOut(range(p3, a, a + .06)));
-      vis(el.heads[i], range(p3, a + .05, a + .07));
-      const pk = range(p3, a + .01, a + .07);
+      const a = FLOW + i * .03;
+      draw(el.shafts[i], inOut(range(p3, a, a + .055)));
+      vis(el.heads[i], range(p3, a + .045, a + .06));
+      const pk = range(p3, a + .01, a + .06);
       vis(el.pills[i], pk);
       el.pills[i].style.scale = lerp(.86, 1, out(pk)).toFixed(3);
     }
