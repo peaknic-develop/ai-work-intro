@@ -65,8 +65,17 @@ h1, h2, p, figure { margin: 0; }
 .sky-line { stroke: #ffe3d1; stroke-opacity: .245; stroke-width: 1.55; stroke-linecap: round; }
 .planet__core { fill: #fff; }
 .planet--aiw .planet__core { fill: var(--coral); }
-.planet text { fill: #fff; font-weight: 600; font-size: 17px; text-anchor: middle; }
-.planet--aiw text { font-weight: 700; font-size: 22px; }
+.planet text { fill: #fff; font-weight: 600; font-size: 28px; }
+.planet__pre { fill: #ccc; font-weight: 400; font-size: 20px; }
+.planet--aiw text { font-weight: 700; font-size: 27.85px; text-anchor: middle; }
+/* 영역마다 딸린 작은 별자리: 별, 빛, 이름, 잇는 선 */
+.sub-line { stroke: #fff; stroke-opacity: .45; stroke-width: 1.2; }
+.sub__glow { fill: #fff; opacity: .12; }
+.sub__core { fill: #fff; }
+.sub text { fill: #fff; fill-opacity: .85; font-weight: 500; font-size: 20px; text-anchor: middle; }
+.sub--up text { transform: translate(0, -19px); }        /* 이름이 별 위 */
+.sub--down text { transform: translate(0, 33.3px); }     /* 이름이 별 아래 */
+.sub--right text { transform: translate(16px, 7px); text-anchor: start; }   /* 이름이 별 오른쪽 */
 .planet-hit {
   position: absolute; left: -70px; top: -70px; width: 140px; height: 140px; padding: 0; border: 0; border-radius: 50%;
   background: transparent; cursor: pointer; pointer-events: none; -webkit-tap-highlight-color: transparent;
@@ -113,7 +122,8 @@ h1, h2, p, figure { margin: 0; }
   height: 31px; padding: 0 12.5px; border: 1.25px solid #bdbdbd; border-radius: 16.25px; background: #fff;
   font-size: 17.5px; line-height: 28.5px; color: #4a4a4a; white-space: nowrap;
 }
-.dtitle { top: 1256.25px; display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 30px; line-height: 40px; color: #000; white-space: nowrap; }
+.pill--sm { top: 1155.31px; height: 31.5px; font-size: 16.25px; line-height: 29px; }   /* 글자가 긴 이름표는 한 단계 작게 */
+.dtitle { top: 1277px; display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 30px; line-height: 40px; color: #000; white-space: nowrap; }
 .dtitle svg { width: 32.5px; height: 32.5px; color: var(--coral); flex: none; }
 .chips { top: 1363.75px; display: flex; gap: 10px; }
 .chip {
@@ -261,27 +271,47 @@ h1, h2, p, figure { margin: 0; }
             <g id="dots-ux"></g>
             <g id="dots-brand"></g>
             <g id="dots-mkt"></g>
+
+            <!-- 영역마다 딸린 작은 별자리. 별 이름은 여기 글자만 바꾸면 된다.
+                 data-edges 는 선을 잇는 순서다(P = 그 영역의 행성, 숫자 = 아래 별의 순번 0부터) -->
+            <g class="subs" data-planet="ux" data-edges="P-0 0-1 1-2 2-P P-3 3-4">
+              <g class="sub sub--up" data-x="1150.05" data-y="262.13"><circle class="sub__glow" r="12.98"/><circle class="sub__core" r="4.49"/><text>고객경험</text></g>
+              <g class="sub sub--up" data-x="1337.76" data-y="218.2"><circle class="sub__glow" r="12.98"/><circle class="sub__core" r="4.49"/><text>UX사용성조사</text></g>
+              <g class="sub sub--right" data-x="1451.59" data-y="318.05"><circle class="sub__glow" r="12.98"/><circle class="sub__core" r="4.49"/><text>마케팅</text></g>
+              <g class="sub sub--right" data-x="1469.56" data-y="519.74"><circle class="sub__glow" r="12.98"/><circle class="sub__core" r="4.49"/><text>UX컨설팅</text></g>
+              <g class="sub sub--right" data-x="1499.52" data-y="649.54"><circle class="sub__glow" r="12.98"/><circle class="sub__core" r="4.49"/><text>브랜딩</text></g>
+            </g>
+            <g class="subs" data-planet="brand" data-edges="P-0 0-1 1-2 2-P">
+              <g class="sub sub--up" data-x="1689.4" data-y="174.57"><circle class="sub__glow" r="13.11"/><circle class="sub__core" r="4.54"/><text>B2B</text></g>
+              <g class="sub sub--up" data-x="1926.41" data-y="159.45"><circle class="sub__glow" r="13.11"/><circle class="sub__core" r="4.54"/><text>AI 개발</text></g>
+              <g class="sub sub--down" data-x="2042.4" data-y="300.64"><circle class="sub__glow" r="13.11"/><circle class="sub__core" r="4.54"/><text>글로벌 컨설팅</text></g>
+            </g>
+            <g class="subs" data-planet="mkt" data-edges="P-0 P-1 1-2 2-P">
+              <g class="sub sub--up" data-x="1848.75" data-y="609.27"><circle class="sub__glow" r="13.11"/><circle class="sub__core" r="4.54"/><text>직무 전문성 확장</text></g>
+              <g class="sub sub--down" data-x="1848.75" data-y="906.79"><circle class="sub__glow" r="13.11"/><circle class="sub__core" r="4.54"/><text>서비스 통합형 인재</text></g>
+              <g class="sub sub--down" data-x="2040.38" data-y="952.18"><circle class="sub__glow" r="13.11"/><circle class="sub__core" r="4.54"/><text>비즈니스 분석 능력</text></g>
+            </g>
           </g>
           <g id="dots-aiw"></g>
 
-          <!-- 행성 이름은 여기 글자만 바꾸면 된다 -->
+          <!-- 영역(행성) 이름은 여기 글자만 바꾸면 된다. 순서대로 확장 · 협업 · 역량 강화, 그리고 AI × Works -->
           <g class="planet" id="pl-ux">
             <circle class="planet__glow" r="120.17" fill="url(#g-glow-a)"/>
             <circle r="39.77" fill="url(#g-halo-a)"/>
             <circle class="planet__core" r="19.97"/>
-            <text x="0" y="52.3">UX 컨설팅</text>
+            <text x="-89.87" y="53.76"><tspan class="planet__pre">(도메인) </tspan>확장</text>
           </g>
           <g class="planet" id="pl-brand">
             <circle class="planet__glow" r="109.25" fill="url(#g-glow-b)"/>
             <circle r="36.15" fill="url(#g-halo-b)"/>
             <circle class="planet__core" r="18.15"/>
-            <text x="0" y="50.5">브랜딩</text>
+            <text x="-83.49" y="55.26"><tspan class="planet__pre">(업무) </tspan>협업</text>
           </g>
           <g class="planet" id="pl-mkt">
             <circle class="planet__glow" r="109.25" fill="url(#g-glow-b)"/>
             <circle r="36.15" fill="url(#g-halo-b)"/>
             <circle class="planet__core" r="18.15"/>
-            <text x="0" y="50.5">마케팅</text>
+            <text x="34.29" y="9.89">역량 강화</text>
           </g>
         </g>
 
@@ -292,7 +322,7 @@ h1, h2, p, figure { margin: 0; }
           <circle class="planet__glow" r="218.49" fill="url(#g-glow-c)"/>
           <circle r="72.31" fill="url(#g-halo-c)"/>
           <circle class="planet__core" r="36.31"/>
-          <text x="0" y="73.3">AI × Works</text>
+          <text x="0" y="78.75">AI × Works</text>
         </g>
       </svg>
 
@@ -402,7 +432,7 @@ h1, h2, p, figure { margin: 0; }
         <span class="pill" style="--x:1113px">기능별 감정</span>
         <span class="pill" style="--x:1431.875px">화면 흐름 지도</span>
         <span class="pill" style="--x:1750.125px">와이어 · 설계서</span>
-        <span class="pill" style="--x:2069px">화면 · 배너 · 아이콘</span>
+        <span class="pill pill--sm" style="--x:2069px">화면 · 배너 · 아이콘</span>
 
         <!-- Data 층 이름 -->
         <div class="dtitle" style="left:891.875px"><svg><use href="#ic-folder-26"/></svg>Asset</div>
@@ -625,7 +655,7 @@ h1, h2, p, figure { margin: 0; }
   /* S1(100 ~ 200)은 화면이 그대로인 읽는 구간이라 키보드로는 건너뛴다 */
   const STILL = [100, 200];
 
-  /* 행성의 자리(S0 · S1). S2 에서는 별자리 전체가 CAM 만큼 움직여 AI × Works 가 화면 가운데로 온다 */
+  /* 영역(행성)의 자리(S0 · S1). 순서대로 확장 · 협업 · 역량 강화 · AI × Works. S2 에서는 별자리 전체가 CAM 만큼 움직여 AI × Works 가 화면 가운데로 온다 */
   const PLANETS = [
     { id: 'ux', x: 1272.87, y: 443.86 },
     { id: 'brand', x: 1817.49, y: 298.63 },
@@ -634,9 +664,12 @@ h1, h2, p, figure { margin: 0; }
   ];
   const CAM = [-454.5, -175.5];
   const LINKS = [[0, 1], [1, 2], [2, 3], [3, 0]];
+  /* 들어올 때 작은 별자리가 켜지는 때(등장 진행 0 ~ 1): SUB_T0 부터 선 한 마디에 SUB_DT 씩 */
+  const SUB_T0 = .52, SUB_DT = .1;
 
   /* S3 에서 탑이 나오는 순서: 맨 위 업무 흐름 → 일정관리 → 맨 아래 Data. [시작, 끝]은 S3 진행률 */
   const STACK = [[.34, .48], [.60, .72], [.72, .86]];
+  const DEPTH = [1, .6, .4];   // 다 나온 뒤의 층별 투명도: 아래 층일수록 흐리다
   const FLOW = .45;     // 업무 흐름 층이 놓인 뒤 단계 사이 화살표가 그려지기 시작하는 때
   const RISE = 50;      // 층이 아래에서 올라오는 거리(px)
   const LIFT = 130;     // 층이 쌓일 자리를 내려고 그림 전체가 올라가는 거리(px)
@@ -696,12 +729,28 @@ h1, h2, p, figure { margin: 0; }
       const e = document.createElementNS(NS, 'circle');
       e.setAttribute('class', 'dot'); e.setAttribute('cx', cx); e.setAttribute('cy', cy); e.setAttribute('r', r); e.setAttribute('opacity', 0);
       host.appendChild(e);
-      DOTS.push({ e, o, d: .2 * rnd(), ...drifter(name === 'bg' ? 14 : 22, 11) });
+      DOTS.push({ e, o, d: .14 * rnd(), ...drifter(name === 'bg' ? 14 : 22, 11) });
     }
   }
   PLANETS.forEach(p => {
     p.g = $('#pl-' + p.id); p.glow = $('.planet__glow', p.g); p.label = $('text', p.g);
     Object.assign(p, drifter(11, 15));
+  });
+  /* 작은 별자리: 별은 자기 영역을 따라가면서 저마다 조금씩 더 떠다니고, 선은 그때그때 두 끝을 다시 잇는다 */
+  const SUBS = $$('.subs').map(g => {
+    const planet = PLANETS.find(p => p.id === g.dataset.planet);
+    const stars = $$('.sub', g).map(e => ({ g: e, x: +e.dataset.x, y: +e.dataset.y, ...drifter(8, 9) }));
+    const depth = { P: 0 };                            // 행성에서 몇 번째로 닿는 별인지(들어올 때 켜지는 순서)
+    const edges = g.dataset.edges.split(' ').map(pair => {
+      const [a, b] = pair.split('-'), step = depth[a];
+      if (depth[b] === undefined) depth[b] = step + 1;
+      const l = document.createElementNS(NS, 'line');
+      l.setAttribute('class', 'sub-line');
+      g.insertBefore(l, g.firstChild);
+      return { l, a: a === 'P' ? null : stars[+a], b: b === 'P' ? null : stars[+b], step };
+    });
+    stars.forEach((st, i) => { st.depth = depth[i]; });
+    return { planet, stars, edges };
   });
 
   /* ---------------------------------------------------------------- 조각 */
@@ -753,7 +802,7 @@ h1, h2, p, figure { margin: 0; }
     const p0 = range(v, 0, 100), p2 = range(v, 200, 400), p3 = range(v, 400, 550), pT = range(v, 550, 600), p4 = range(v, 600, 750);
 
     /* ---- S0 질문 → S1 문구: 질문이 위로 60px 올라가며 사라지고, 다음 문구가 아래에서 30px 올라온다 */
-    const qIn = range(I, .27, .75), qOut = range(p0, 0, .5);
+    const qIn = range(I, .22, .6), qOut = range(p0, 0, .5);
     vis(el.q, qIn * (1 - qOut));
     shiftY(el.q, 40 * (1 - out(qIn)) - 60 * inOut(qOut));
     const tOut = range(p2, 0, .3);                     // S2: 문구가 위로 50px 올라가며 사라진다
@@ -772,7 +821,7 @@ h1, h2, p, figure { margin: 0; }
     vis(el.skyNear, lerp(1, .5, focus) * (1 - range(p2, .25, .45)));
     vis(el.dotsAiw, 1 - range(p2, .22, .5));
     if (!dotsSettled) {                                // 들어올 때: 작은 점부터 나타난다
-      for (const d of DOTS) d.e.setAttribute('opacity', (d.o * range(I, d.d, d.d + .2)).toFixed(3));
+      for (const d of DOTS) d.e.setAttribute('opacity', (d.o * range(I, d.d, d.d + .14)).toFixed(3));
       if (I >= 1) dotsSettled = true;
     }
     if (skyOn) for (const d of DOTS) d.e.setAttribute('transform', `translate(${(d.ax * Math.sin(t * d.wx + d.px)).toFixed(2)} ${(d.ay * Math.cos(t * d.wy + d.py)).toFixed(2)})`);
@@ -781,7 +830,7 @@ h1, h2, p, figure { margin: 0; }
     let ax = 0, ay = 0;                                // AI × Works 행성의 무대 위 자리
     PLANETS.forEach((p, i) => {
       const aiw = i === 3;
-      const pop = back(range(I, .27 + i * .05, .47 + i * .05));
+      const pop = back(range(I, .18 + i * .035, .32 + i * .035));
       const still = aiw ? 1 - range(p2, 0, .4) : 1;
       p.cx = p.x + p.ax * Math.sin(t * p.wx + p.px) * still;
       p.cy = p.y + p.ay * Math.cos(t * p.wy + p.py) * still;
@@ -800,13 +849,30 @@ h1, h2, p, figure { margin: 0; }
     });
     el.links.forEach((ln, i) => {                      // 행성 사이 선은 떠다니는 행성을 따라간다
       const a = PLANETS[LINKS[i][0]], b = PLANETS[LINKS[i][1]];
-      const k = inOut(range(I, .5 + i * .05, .68 + i * .05));
+      const k = inOut(range(I, .34 + i * .035, .46 + i * .035));
       ln.setAttribute('x1', a.cx.toFixed(2)); ln.setAttribute('y1', a.cy.toFixed(2));
       ln.setAttribute('x2', b.cx.toFixed(2)); ln.setAttribute('y2', b.cy.toFixed(2));
       if (k < 1) { const L = Math.hypot(b.cx - a.cx, b.cy - a.cy); ln.style.strokeDasharray = `${L.toFixed(1)} ${L.toFixed(1)}`; ln.style.strokeDashoffset = (L * (1 - k)).toFixed(1); }
       else if (ln.style.strokeDasharray) { ln.style.strokeDasharray = ''; ln.style.strokeDashoffset = ''; }
       vis(ln, k > .001 ? 1 : 0);
     });
+    /* 작은 별자리: 들어올 때 선이 행성에서 뻗어 나가며 별이 하나씩 켜진다. 그 뒤로는 별이 움직이는 대로 선이 늘었다 줄었다 한다 */
+    if (skyOn) for (const sb of SUBS) {
+      const hub = sb.planet;
+      for (const st of sb.stars) {
+        st.cx = st.x + hub.cx - hub.x + st.ax * Math.sin(t * st.wx + st.px);
+        st.cy = st.y + hub.cy - hub.y + st.ay * Math.cos(t * st.wy + st.py);
+        const pop = back(range(I, SUB_T0 + st.depth * SUB_DT - .03, SUB_T0 + st.depth * SUB_DT + .05));
+        at(st.g, st.cx, st.cy, Math.max(0, pop));
+        vis(st.g, pop > 0 ? 1 : 0);
+      }
+      for (const { l, a, b, step } of sb.edges) {
+        const A = a || hub, B = b || hub, k = inOut(range(I, SUB_T0 + step * SUB_DT, SUB_T0 + (step + 1) * SUB_DT));
+        l.setAttribute('x1', A.cx.toFixed(2)); l.setAttribute('y1', A.cy.toFixed(2));
+        l.setAttribute('x2', lerp(A.cx, B.cx, k).toFixed(2)); l.setAttribute('y2', lerp(A.cy, B.cy, k).toFixed(2));
+        vis(l, k > .001 ? 1 : 0);
+      }
+    }
     el.hit.style.translate = `${ax.toFixed(1)}px ${ay.toFixed(1)}px`;
     const hitOn = v >= 95 && v < 250 && I >= 1;
     if (el.hit._on !== hitOn) { el.hit._on = hitOn; el.hit.style.pointerEvents = hitOn ? 'auto' : 'none'; }
@@ -849,7 +915,7 @@ h1, h2, p, figure { margin: 0; }
       const dy = RISE * (1 - out(range(p3, a, b)));
       if (i === 2) dataDy = dy;
       at(el.layers[i], 0, dy);
-      vis(el.layers[i], range(p3, a, a + (b - a) * .55));
+      vis(el.layers[i], DEPTH[i] * range(p3, a, a + (b - a) * .55));
     });
     el.dtitles.forEach((e, i) => { vis(e, range(p3, .78 + i * .02, .86 + i * .02)); shiftY(e, dataDy); });
     el.chips.forEach((e, i) => fadeUp(e, range(p3, .84 + i * .03, .94 + i * .03), 20));
@@ -926,7 +992,7 @@ h1, h2, p, figure { margin: 0; }
   let vh = innerHeight, introTop = 0;
   let cur = 0, tgt = 0, raf = 0, last = 0;
   let introStart = 0, introK = 0;
-  const INTRO_MS = 1500;
+  const INTRO_MS = 1800;
 
   const readV = () => clamp((scrollY - introTop) / vh * 100, 0, TOTAL);
   const bob = () => { el.fig.classList.remove('is-bob'); void el.fig.offsetWidth; el.fig.classList.add('is-bob'); };
