@@ -8,13 +8,14 @@
 <style>
 /*
   PEAKNIC 송년회 - AI 업무툴 소개
-  기획팀 스크롤 스토리보드의 S0 ~ S10 구간.
-  · S0 ~ S10 은 한 화면에 고정된 채(PIN) 스크롤한 양만큼 진행한다. 위로 스크롤하면 같은 진행률로 되돌아간다.
+  기획팀 스크롤 스토리보드의 S0 ~ S11 전체.
+  · S0 ~ S11 은 한 화면에 고정된 채(PIN) 스크롤한 양만큼 진행한다. 위로 스크롤하면 같은 진행률로 되돌아간다.
   · 무대(.stage)는 피그마와 같은 2200x1237 좌표를 쓰고, 화면 크기에 맞춰 통째로 확대/축소한다(--s).
   · 플랫폼 그림(.fig)은 03 장표 그림을 1.25배로 쓴 것이라 안쪽 좌표도 피그마 그림 프레임(2750x1546.25) 그대로다.
   · AI Coworks Set(.cw)은 04 장표 한 장이고, 안쪽 좌표는 무대 좌표 그대로다.
   · CASE 01(.tc)은 S5 도구 설명과 S6 사용 영상이 같이 쓰는 한 장이다. 카드 안쪽 좌표는 피그마 카드(1052x792) 그대로다.
   · CASE 02(S7 설명 · S8 사용 영상), CASE 03(S9), CASE 04(S10)도 같은 틀(.tc)을 쓴다.
+  · S11(.fin)은 마무리 한 장이다. 바탕이 다시 어두워지고 글이 한 줄씩 아래에서 올라온다.
 */
 @font-face {
   font-family: "Pretendard Variable";
@@ -27,7 +28,6 @@
 :root {
   --bg: #1e1e1e;
   --coral: #ea5c44;
-  --panel-line: #4a4a4a;
   --fg-mute: #a8a8a8;
   --s: 1;          /* 무대 배율, 스크립트가 넣는다 */
   --track: 750;    /* 고정 구간 길이(vh), 스크립트가 넣는다 */
@@ -62,11 +62,12 @@ h1, h2, p, figure { margin: 0; }
 .ui > * { position: absolute; }
 
 /* ------------------------------------------------------------ 별자리 (S0 ~ S2) */
-.dot { fill: #bfbfbf; }
+.dot { fill: #ede9e6; }
 .sky-bgline { stroke: #fff; stroke-opacity: .08; stroke-width: .7; }
 .sky-line { stroke: #ffe3d1; stroke-opacity: .245; stroke-width: 1.55; stroke-linecap: round; }
 .planet__core { fill: #fff; }
-.planet--aiw .planet__core { fill: var(--coral); }
+/* AI × Works 는 처음에는 다른 영역처럼 희고, S1 문구가 나올 때 주황으로 바뀌며 불이 들어온다(색은 스크립트가 넣는다) */
+.aiw-on { opacity: 0; }
 .planet text { fill: #fff; font-weight: 600; font-size: 28px; }
 .planet__pre { fill: #ccc; font-weight: 400; font-size: 20px; }
 .planet--aiw text { font-weight: 700; font-size: 27.85px; text-anchor: middle; }
@@ -86,10 +87,13 @@ h1, h2, p, figure { margin: 0; }
 
 /* ------------------------------------------------------------ 로고, 문구 */
 .logo { left: 110px; top: 77.7px; width: 150px; height: 46.3px; display: block; }
-.q { left: 110px; top: 440.58px; font-weight: 500; font-size: 91px; line-height: 110px; white-space: nowrap; }
-.s1-title { left: 110px; top: 198.84px; font-weight: 500; font-size: 162px; line-height: 218px; color: var(--coral); white-space: nowrap; }
-.s1-body { left: 110px; top: 440.58px; font-weight: 500; font-size: 91px; line-height: 110px; white-space: nowrap; }
-.s1-desc { left: 121px; top: 724px; font-weight: 400; font-size: 40px; line-height: 56.7px; color: #c9c9c9; white-space: nowrap; }
+.q { left: 110px; top: 440.58px; font-weight: 530; font-size: 91px; line-height: 1.13; letter-spacing: -.052em; white-space: nowrap; }
+.q span { font-weight: 360; color: #dedddd; }      /* 첫 줄은 얇게, 마지막 줄은 굵게 */
+.q strong { font-weight: 760; }
+.s1-title { left: 110px; top: 198.84px; font-weight: 690; font-size: 162px; line-height: 218px; letter-spacing: -.066em; color: #fff; white-space: nowrap; }
+.s1-title i { display: inline-block; position: relative; vertical-align: .02em; margin: 0 -.06em; font: inherit; color: var(--coral); }      /* × 만 주황 */
+.s1-body { left: 110px; top: 440.58px; font-weight: 590; font-size: 85px; line-height: 1.14; letter-spacing: -.055em; white-space: nowrap; }
+.s1-desc { left: 111px; top: 700px; font-weight: 400; font-size: 37px; line-height: 56.7px; letter-spacing: -.02em; color: #c9c9c9; white-space: nowrap; }
 .head-tag { left: 554px; top: 84px; font-weight: 500; font-size: 20px; line-height: 24px; color: var(--coral); white-space: nowrap; }
 .head-title { left: 554px; top: 114px; font-weight: 500; font-size: 44px; line-height: 53px; color: #000; white-space: nowrap; }
 
@@ -302,20 +306,30 @@ h1, h2, p, figure { margin: 0; }
 .s6-no b { position: absolute; inset: -2px; display: grid; place-items: center; border-radius: 50%; background: var(--coral); color: #fff; font-weight: inherit; opacity: 0; }
 .s6-step p { left: 70px; top: 4px; font-weight: 500; font-size: 30px; line-height: 1.35; color: #575757; white-space: nowrap; }
 .s6-video { left: 900px; top: 230px; width: 1120px; height: 630px; border-radius: 16px; background: #2c2c2c; overflow: hidden; pointer-events: auto; }
-.s6-video > *, .s6-empty > *, .s6-paused > * { position: absolute; }
+.s6-video > *, .s6-empty > * { position: absolute; }
 .s6-video video { inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; }
 .s6-video.has-video { cursor: pointer; }
 .s6-video.has-video video { opacity: 1; }
 .s6-video.has-video .s6-empty { display: none; }       /* 영상 파일이 있으면 자리표시는 숨는다 */
-.s6-empty, .s6-paused { inset: 0; }
+.s6-empty { inset: 0; }
 .s6-empty img { left: 535.5px; top: 234.12px; width: 65.48px; height: 77.76px; }
-.s6-empty p, .s6-paused p { left: 0; width: 100%; text-align: center; line-height: normal; white-space: nowrap; }
+.s6-empty p { left: 0; width: 100%; text-align: center; line-height: normal; white-space: nowrap; }
 .s6-empty__name { top: 415px; font-weight: 500; font-size: 28px; color: #a8a8a8; }
 .s6-empty__note { top: 461px; font-weight: 400; font-size: 22px; color: #808080; }
-.s6-paused { background: #0000008c; opacity: 0; visibility: hidden; transition: opacity .18s, visibility .18s; }
-.s6-video.is-paused .s6-paused { opacity: 1; visibility: visible; }
-.s6-paused i { top: 215px; width: 18px; height: 70px; border-radius: 3px; background: #fff; }
-.s6-paused p { top: 315px; font-weight: 600; font-size: 30px; color: #fff; }
+/* 영상 조작 줄: 재생/정지 버튼 + 재생바. 멈춰도 영상은 가리지 않는다. --p 는 재생된 비율(0 ~ 1) */
+.s6-ctl { position: absolute; left: 900px; top: 880px; width: 1120px; height: 56px; pointer-events: auto; user-select: none; }
+.s6-ctl:not(.is-ready) { display: none; }                /* 영상 파일이 없으면 조작 줄도 없다 */
+.s6-ctl *, .s6-bar::before { position: absolute; }
+.s6-btn { left: 0; top: 0; width: 56px; height: 56px; border-radius: 28px; background: #f5f5f5; cursor: pointer; }
+.s6-btn img { left: 16px; top: 16px; width: 24px; height: 24px; }
+.s6-btn .s6-ic-play, .s6-ctl.is-paused .s6-ic-pause { display: none; }
+.s6-ctl.is-paused .s6-ic-play { display: block; }
+.s6-bar { left: 76px; top: 20px; width: 1044px; height: 16px; cursor: pointer; touch-action: none; }
+.s6-bar::before { content: ""; inset: -20px 0; }        /* 누르기 쉽게 위아래로 넓힌 자리 */
+.s6-bar__all, .s6-bar__done { left: 0; top: 5px; height: 6px; border-radius: 3px; }
+.s6-bar__all { width: 100%; background: #e0e0e0; }
+.s6-bar__done { width: calc(var(--p, 0) * 100%); background: var(--coral); }
+.s6-bar__knob { left: calc(var(--p, 0) * 100% - 8px); top: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--coral); }
 
 /* ------------------------------------------------------------ CASE 02 ~ 04 (S7 ~ S10)
    CASE 01 과 같은 틀(.tc, .s5-*, .s6-*)을 쓴다. 그림 조각(.fg)의 안쪽은 피그마 좌표를 그대로 옮긴 것이고,
@@ -326,15 +340,14 @@ h1, h2, p, figure { margin: 0; }
 .fx-g { inset: 0; }
 .s7-fig { will-change: opacity; }      /* S7 오른쪽 그림 3장: 같은 자리에서 겹치며 바뀐다 */
 
-/* ------------------------------------------------------------ S11 자리표시(다음 작업에서 교체) */
-.panel {
-  min-height: 100vh; display: grid; place-items: center;
-  border-top: 1px solid var(--panel-line); background: var(--bg);
-}
-.panel__in { text-align: center; }
-.panel__no { display: block; font-weight: 500; font-size: calc(26px * var(--s)); letter-spacing: .12em; color: var(--coral); }
-.panel h2 { margin-top: calc(18px * var(--s)); font-weight: 500; font-size: calc(76px * var(--s)); line-height: 1.2; }
-.panel p { margin-top: calc(16px * var(--s)); font-size: calc(30px * var(--s)); color: var(--fg-mute); }
+/* ------------------------------------------------------------ S11 마무리 (다시 어두운 바탕) */
+.fin { position: absolute; inset: 0; opacity: 0; visibility: hidden; pointer-events: none; }
+.fin > * { position: absolute; left: 110px; }
+.fin span { display: block; }            /* 한 줄씩 따로 올라온다 */
+.fin-line { top: var(--y); width: 1980px; height: 1.7px; border-radius: 1px; background: #3a3a3a; }
+.fin-title { top: 245.68px; font-weight: 500; font-size: 134px; line-height: 154.7px; color: var(--coral); white-space: nowrap; }
+.fin-body { top: 606.92px; font-weight: 500; font-size: 72px; line-height: 96.2px; color: #fff; white-space: nowrap; }
+.fin-foot { top: 988.8px; font-weight: 400; font-size: 34px; line-height: 46px; color: #c9c9c9; white-space: pre; }
 
 /* ------------------------------------------------------------ 확인용 표시(D 키) */
 .hud {
@@ -358,7 +371,7 @@ h1, h2, p, figure { margin: 0; }
 
 <main>
 
-<!-- ============================================================ S0 ~ S6: 화면 고정 구간 -->
+<!-- ============================================================ S0 ~ S11: 화면 고정 구간 -->
 <section class="intro" id="intro" aria-label="AI × Work 소개">
   <div class="pin">
     <div class="light" id="light"></div>
@@ -435,8 +448,13 @@ h1, h2, p, figure { margin: 0; }
         <circle id="spread" r="0" fill="url(#g-spread)"/>
 
         <g class="planet planet--aiw" id="pl-aiw">
-          <circle class="planet__glow" r="218.49" fill="url(#g-glow-c)"/>
-          <circle r="72.31" fill="url(#g-halo-c)"/>
+          <!-- 흰 빛(.aiw-off)과 주황 빛(.aiw-on)을 겹쳐 두고 S1 문구가 나올 때 바꾼다 -->
+          <g class="planet__glow">
+            <circle class="aiw-off" r="218.49" fill="url(#g-glow-w)"/>
+            <circle class="aiw-on" r="218.49" fill="url(#g-glow-c)"/>
+          </g>
+          <circle class="aiw-off" r="72.31" fill="url(#g-halo-w)"/>
+          <circle class="aiw-on" r="72.31" fill="url(#g-halo-c)"/>
           <circle class="planet__core" r="36.31"/>
           <text x="0" y="78.75">AI × Works</text>
         </g>
@@ -812,7 +830,7 @@ h1, h2, p, figure { margin: 0; }
         <div class="s6-step" style="--y:644px"><span class="s6-no">3<b>3</b></span><p>화면 전환 · 터치 판독 - AI가 흐름을 읽음</p></div>
         <div class="s6-step" style="--y:722px"><span class="s6-no">4<b>4</b></span><p>미리보기 검토 → Figma에 보드</p></div>
 
-        <!-- S6 오른쪽: 사용 영상. assets/video/s6-flow-analysis.mp4 를 넣으면 바로 재생된다(소리 없이 반복, 누르면 멈춤/재생) -->
+        <!-- S6 오른쪽: 사용 영상. assets/video/s6-flow-analysis.mp4 를 넣으면 바로 재생된다(소리 없이 반복, 영상이나 아래 버튼을 누르면 멈춤/재생) -->
         <div class="s6-video" id="s6-video">
           <video id="s6-player" src="assets/video/s6-flow-analysis.mp4" muted loop playsinline preload="auto"></video>
           <div class="s6-empty">
@@ -820,7 +838,11 @@ h1, h2, p, figure { margin: 0; }
             <p class="s6-empty__name">영상분석 Figma 플러그인 사용 영상</p>
             <p class="s6-empty__note">자동 재생 · 소리 없음 · 반복</p>
           </div>
-          <div class="s6-paused"><i style="left:534px"></i><i style="left:570px"></i><p>멈춤 - 다시 누르면 재생</p></div>
+        </div>
+        <!-- 영상 조작 줄: 왼쪽 버튼으로 재생/정지, 재생바를 누르거나 끌어서 위치 이동 -->
+        <div class="s6-ctl">
+          <div class="s6-btn" role="button" aria-label="일시정지"><img class="s6-ic-pause" src="assets/img/s6/ctl-pause.svg" width="24" height="24" alt=""><img class="s6-ic-play" src="assets/img/s6/ctl-play.svg" width="24" height="24" alt=""></div>
+          <div class="s6-bar" role="slider" aria-label="재생 위치"><i class="s6-bar__all"></i><i class="s6-bar__done"></i><i class="s6-bar__knob"></i></div>
         </div>
       </div>
 
@@ -845,7 +867,7 @@ h1, h2, p, figure { margin: 0; }
         <div class="s6-step" style="--y:644px"><span class="s6-no">3<b>3</b></span><p>위반 항목 · 고칠 값 정리</p></div>
         <div class="s6-step" style="--y:722px"><span class="s6-no">4<b>4</b></span><p>고칠 항목 선택 · 일괄 적용</p></div>
 
-        <!-- S8 오른쪽: 사용 영상. assets/video/s8-rulekit.mp4 를 넣으면 바로 재생된다(소리 없이 반복, 누르면 멈춤/재생) -->
+        <!-- S8 오른쪽: 사용 영상. assets/video/s8-rulekit.mp4 를 넣으면 바로 재생된다(소리 없이 반복, 영상이나 아래 버튼을 누르면 멈춤/재생) -->
         <div class="s6-video" id="s8-video">
           <video id="s8-player" src="assets/video/s8-rulekit.mp4" muted loop playsinline preload="auto"></video>
           <div class="s6-empty">
@@ -853,7 +875,11 @@ h1, h2, p, figure { margin: 0; }
             <p class="s6-empty__name">RuleKit 플러그인 · 어드민 사용 영상</p>
             <p class="s6-empty__note">자동 재생 · 소리 없음 · 반복</p>
           </div>
-          <div class="s6-paused"><i style="left:534px"></i><i style="left:570px"></i><p>멈춤 - 다시 누르면 재생</p></div>
+        </div>
+        <!-- 영상 조작 줄: 왼쪽 버튼으로 재생/정지, 재생바를 누르거나 끌어서 위치 이동 -->
+        <div class="s6-ctl">
+          <div class="s6-btn" role="button" aria-label="일시정지"><img class="s6-ic-pause" src="assets/img/s6/ctl-pause.svg" width="24" height="24" alt=""><img class="s6-ic-play" src="assets/img/s6/ctl-play.svg" width="24" height="24" alt=""></div>
+          <div class="s6-bar" role="slider" aria-label="재생 위치"><i class="s6-bar__all"></i><i class="s6-bar__done"></i><i class="s6-bar__knob"></i></div>
         </div>
       </div>
 
@@ -923,15 +949,24 @@ h1, h2, p, figure { margin: 0; }
         </div>
       </div>
 
+      <!-- ============ S11: 마무리. 글자는 여기서 바로 고치면 된다(span 하나가 한 줄) -->
+      <div class="fin" id="fin">
+        <i class="fin-line" style="--y:155.55px"></i>
+        <h2 class="fin-title"><span>Let's Design</span><span>Your AI × Work.</span></h2>
+        <p class="fin-body"><span>피크닉은 업무를 이해하고,</span><span>AI 시대의 새로운 일하는 방식을</span><span>함께 설계하겠습니다.</span></p>
+        <i class="fin-line" style="--y:956.45px"></i>
+        <p class="fin-foot"><span>Discover the Opportunity.   Redesign the Workflow.   Build the Experience.   Create the Value.</span></p>
+      </div>
+
       <div class="ui">
-        <!-- 로고: 처음부터 끝까지 같은 자리. 바탕이 밝아지면 색만 흰색 → 검정 -->
+        <!-- 로고: 처음부터 끝까지 같은 자리. 바탕이 밝아지면 색만 흰색 → 검정, S11 에서 다시 흰색 -->
         <img class="logo" id="logo" src="assets/img/logo-white.svg" width="150" height="46" alt="peaknic">
 
         <!-- S0 질문 -->
-        <h1 class="q" id="q">AI 시대,<br>피크닉은 어떻게<br>변화하고 있나요</h1>
+        <h1 class="q" id="q"><span>AI 시대,</span><br>피크닉은 어떻게<br><strong>변화하고 있나요</strong></h1>
 
         <!-- S1 문구 -->
-        <p class="s1-title" id="s1-title">AI × Work</p>
+        <p class="s1-title" id="s1-title">AI <i>×</i> Work</p>
         <p class="s1-body" id="s1-body">피크닉은 AI를 넘어<br>일하는 방식을 디자인합니다.</p>
         <p class="s1-desc" id="s1-desc">사람과 업무를 이해하고, AI 기반 업무 프로세스와<br>인간-AI 협업 경험을 설계합니다.</p>
 
@@ -952,21 +987,18 @@ h1, h2, p, figure { margin: 0; }
   </div>
 </section>
 
-<!-- ============================================================ S11: 자리표시 (다음 작업에서 교체) -->
-<section class="panel" id="s11"><div class="panel__in"><span class="panel__no">11</span><h2>AI × Works</h2><p>마무리</p></div></section>
-
 </main>
 
 <div class="hud" id="hud" hidden></div>
 
 <script>
 /*
-  스크롤 진행값 하나로 S0 ~ S10 을 움직인다.
+  스크롤 진행값 하나로 S0 ~ S11 을 움직인다.
   · SCENES: [이름, 길이(vh)]. S0 ~ S4 는 기획 스토리보드의 장면 길이와 같다(S0 100 · S1 100 · S2 200 · S3 150 · S4 150).
-    장면 사이에는 그림이 바뀌는 전환 구간 50 을 따로 두었다(S3 → S4 부터 S9 → S10 까지).
+    장면 사이에는 그림이 바뀌는 전환 구간 50 을 따로 두었다(S3 → S4 부터 S10 → S11 까지).
     S5 는 스토리보드의 진행률(INPUT 0 ~ 25% · AI CORE 35 ~ 60% · OUTPUT 70 ~ 100%)은 그대로 두고 길이만 300 으로 늘렸다.
     S6 · S8 은 사용 순서 번호 하나에 40 씩이다. 마지막 번호 다음 스크롤에 다음 장면으로 넘어간다.
-    S7 은 그림 한 장에 80 씩(240), S9 · S10 은 S5 와 같은 진행률과 길이(300)다. S10 다음에 고정이 풀리고 S11 로 넘어간다.
+    S7 은 그림 한 장에 80 씩(240), S9 · S10 은 S5 와 같은 진행률과 길이(300)다. S11(100)이 마지막이고, 여기서 페이지가 끝난다.
   · paint(v, I, t): v(스크롤한 양, vh) · I(첫 등장 진행 0~1) · t(시간, 초)로 모든 조각의 위치와 투명도를 정한다.
     스크롤로 바뀌는 것은 전부 v 만으로 정해지므로 위로 스크롤하면 그대로 되감긴다. t 는 떠다니는 움직임에만 쓴다.
     S6 · S8 의 영상만은 스크롤과 상관없이 제 시간대로 재생된다.
@@ -987,19 +1019,21 @@ h1, h2, p, figure { margin: 0; }
 
   const SCENES = [['S0', 100], ['S1', 100], ['S2', 200], ['S3', 150], ['S3 → S4', 50], ['S4', 150],
     ['S4 → S5', 50], ['S5', 300], ['S5 → S6', 50], ['S6', 160],
-    ['S6 → S7', 50], ['S7', 240], ['S7 → S8', 50], ['S8', 160], ['S8 → S9', 50], ['S9', 300], ['S9 → S10', 50], ['S10', 300]];
-  const AT = { s5: 800, s6: 1150, s7: 1360, s8: 1650, s9: 1860, s10: 2210 };        // 장면이 시작하는 곳(vh)
-  const END = { s6: 1310, s7: 1600, s8: 1810, s9: 2160 };                           // 장면이 끝나는 곳(다음 전환이 시작하는 곳)
+    ['S6 → S7', 50], ['S7', 240], ['S7 → S8', 50], ['S8', 160], ['S8 → S9', 50], ['S9', 300], ['S9 → S10', 50], ['S10', 300],
+    ['S10 → S11', 50], ['S11', 100]];
+  const AT = { s5: 800, s6: 1150, s7: 1360, s8: 1650, s9: 1860, s10: 2210, s11: 2560 };        // 장면이 시작하는 곳(vh)
+  const END = { s6: 1310, s7: 1600, s8: 1810, s9: 2160, s10: 2510 };                         // 장면이 끝나는 곳(다음 전환이 시작하는 곳)
   /* 키보드로 멈추는 지점(vh): 질문 / AI × Work 문구 / 도구 화면 5개 / 단계 점 / 업무 흐름 층과 화살표 / 완성
      / S4: INPUT / 작업 기준 / AI Set up · Asset / OUTPUT / 재투입(04 장표 완성)
      / S5: INPUT 처음 / INPUT 끝(3:14) / AI CORE STEP 1 / STEP 2 · 3 / 검증 · 피드백 / OUTPUT
      / S6: 사용 순서 1 / 2 / 3 / 4
      / S7: 운영 이슈 / 검사 설정 / 검사 결과   / S8: 검사 순서 1 / 2 / 3 / 4
-     / S9 · S10: INPUT 처음 / INPUT 끝 / AI CORE STEP 1 / STEP 2 · 3 / 검증 · 피드백 / OUTPUT */
+     / S9 · S10: INPUT 처음 / INPUT 끝 / AI CORE STEP 1 / STEP 2 · 3 / 검증 · 피드백 / OUTPUT
+     / S11: 마무리 문구(끝) */
   const BEATS = [0, 100, 200, 400, 451, 490, 550, 630, 660, 690, 720, 750,
     800, 875, 930, 956, 980, 1078, 1150, 1190, 1230, 1270,
     1425, 1480, 1570, 1650, 1690, 1730, 1770,
-    1860, 1930, 1990, 2016, 2040, 2145, 2210, 2280, 2340, 2366, 2390, 2495];
+    1860, 1930, 1990, 2016, 2040, 2145, 2210, 2280, 2340, 2366, 2390, 2495, 2660];
   /* S1(100 ~ 200)은 화면이 그대로인 읽는 구간이라 키보드로는 건너뛴다 */
   const STILL = [100, 200];
 
@@ -1061,6 +1095,8 @@ h1, h2, p, figure { margin: 0; }
   softDisc('g-halo-a', 19.97, 6.6, '#ffece0', .9);
   softDisc('g-halo-b', 18.15, 6, '#ffece0', .9);
   softDisc('g-halo-c', 36.31, 12, '#ea5c44', .9);
+  softDisc('g-glow-w', 152.49, 22, '#ffece0', .0875);      // AI × Works 의 불이 들어오기 전: 다른 영역과 같은 흰 빛
+  softDisc('g-halo-w', 36.31, 12, '#ffece0', .9);
 
   /* 점마다 떠다니는 폭과 빠르기를 다르게 준다(늘 같은 모양이 되도록 씨앗을 고정) */
   let seed = 20261222;
@@ -1070,14 +1106,18 @@ h1, h2, p, figure { margin: 0; }
     wx: 2 * Math.PI / (slow * (.7 + .8 * rnd())), wy: 2 * Math.PI / (slow * (.7 + .8 * rnd())),
     px: 2 * Math.PI * rnd(), py: 2 * Math.PI * rnd(),
   });
+  /* 작은 별은 시안 좌표를 그대로 쓰되 크기는 약 40% 로 줄이고, 4개 중 1개는 뺀다(기획팀 목업 기준) */
   const DOTS = [];
+  let dotNo = 0;
   for (const [name, list] of Object.entries(SKY)) {
     const host = $('#dots-' + name);
     for (const [cx, cy, r, o] of list) {
+      const d = { o, d: .14 * rnd(), ...drifter(name === 'bg' ? 14 : 22, 11) };      // 뺀 별도 난수는 그대로 써서 나머지 별의 움직임이 달라지지 않게 한다
+      if (dotNo++ % 4 === 0) continue;
       const e = document.createElementNS(NS, 'circle');
-      e.setAttribute('class', 'dot'); e.setAttribute('cx', cx); e.setAttribute('cy', cy); e.setAttribute('r', r); e.setAttribute('opacity', 0);
+      e.setAttribute('class', 'dot'); e.setAttribute('cx', cx); e.setAttribute('cy', cy); e.setAttribute('r', +Math.max(.82, r * .405).toFixed(2)); e.setAttribute('opacity', 0);
       host.appendChild(e);
-      DOTS.push({ e, o, d: .14 * rnd(), ...drifter(name === 'bg' ? 14 : 22, 11) });
+      DOTS.push({ e, ...d });
     }
   }
   PLANETS.forEach(p => {
@@ -1109,6 +1149,8 @@ h1, h2, p, figure { margin: 0; }
     q: $('#q'), s1: [$('#s1-title'), $('#s1-body'), $('#s1-desc')],
     head: [$('#head-tag'), $('#head-title')],
     sky: $('#sky'), skyFar: $('#sky-far'), skyNear: $('#sky-near'), dotsAiw: $('#dots-aiw'),
+    aiwOff: $$('#pl-aiw .aiw-off'), aiwOn: $$('#pl-aiw .aiw-on'), aiwCore: $('#pl-aiw .planet__core'),
+    fin: $('#fin'), finLines: $$('#fin .fin-line'), finRows: $$('#fin span'),
     links: $$('#sky-lines line'), spread: $('#spread'), hit: $('#planet-hit'),
     fig: $('#fig'), band: $('#band'),
     layers: [$('#layer1'), $('#layer2'), $('#layer3')],
@@ -1134,7 +1176,7 @@ h1, h2, p, figure { margin: 0; }
       root: r, head: $$('.tc-case, .tc-lead, .tc-title', r), sub: $('.s5-sub', r), items: $$('.s5-item', r),
       win: $('.s5-win', r), col: $('.s5-col', r), cards: $$('.s5-card', r), pills: $$('.s5-pill b', r), figs: $$('.s7-fig', r),
       steps: $$('.s6-step', r).map(e => ({ e, fill: $('.s6-no b', e), text: $('p', e) })),
-      video: $('.s6-video', r), player: $('video', r),
+      video: $('.s6-video', r), player: $('video', r), ctl: $('.s6-ctl', r),
     };
   };
   const C1 = caseOf('#tc'), C2 = caseOf('#tc2'), C3 = caseOf('#tc3'), C4 = caseOf('#tc4');
@@ -1237,6 +1279,7 @@ h1, h2, p, figure { margin: 0; }
     });
     const vidIn = range(kin, .5, .95);
     vis(c.video, vidIn * gone); shiftY(c.video, 30 * (1 - out(vidIn)));
+    vis(c.ctl, vidIn * gone); shiftY(c.ctl, 30 * (1 - out(vidIn)));
   };
   /* S5 와 같은 구조의 장면 하나(S9 · S10). at: 장면이 시작하는 곳(그 앞 50 이 들어오는 전환), kout: 다음 장면으로 나가는 진행 */
   const paintCase = (c, v, at, kout) => {
@@ -1259,6 +1302,7 @@ h1, h2, p, figure { margin: 0; }
     const p0 = range(v, 0, 100), p2 = range(v, 200, 400), p3 = range(v, 400, 550), pT = range(v, 550, 600), p4 = range(v, 600, 750);
     const pA = range(v, 750, AT.s5), p5 = range(v, AT.s5, 1100), pB = range(v, 1100, AT.s6), p6 = range(v, AT.s6, END.s6);
     const pC = range(v, END.s6, AT.s7), p7 = range(v, AT.s7, END.s7), pD = range(v, END.s7, AT.s8), p8 = range(v, AT.s8, END.s8), pE = range(v, END.s8, AT.s9);
+    const pF = range(v, END.s10, AT.s11);
 
     /* ---- S0 질문 → S1 문구: 질문이 위로 60px 올라가며 사라지고, 다음 문구가 아래에서 30px 올라온다 */
     const qIn = range(I, .22, .6), qOut = range(p0, 0, .5);
@@ -1298,6 +1342,14 @@ h1, h2, p, figure { margin: 0; }
         at(p.g, ax, ay, (1 + .6 * focus + .4 * sine(range(p2, .25, .5)) + flood) * pop);   // 1 → 1.6(25%) → 2(50%)
         vis(p.g, pop > 0 ? 1 - range(p2, .5, .58) : 0);
         vis(p.label, 1 - range(p2, .34, .46));
+        /* 처음에는 다른 영역처럼 희다가, S1 문구(AI × Work)가 나올 때 주황으로 바뀌며 불이 들어온다 */
+        const glow = inOut(range(p0, .5, .86));
+        if (p._glow !== glow) {
+          p._glow = glow;
+          el.aiwOff.forEach(e => { e.style.opacity = (1 - glow).toFixed(3); });
+          el.aiwOn.forEach(e => { e.style.opacity = glow.toFixed(3); });
+          el.aiwCore.style.fill = `rgb(${Math.round(lerp(255, 0xea, glow))} ${Math.round(lerp(255, 0x5c, glow))} ${Math.round(lerp(255, 0x44, glow))})`;
+        }
         /* S1: 빛이 2초 주기로 커졌다 작아진다(다음 장면이 여기서 시작된다는 표시) */
         const beat = range(v, 50, 100) * (1 - range(p2, 0, .2));
         p.glow.setAttribute('transform', `scale(${(1 + beat * (.1 + .1 * Math.sin(Math.PI * t))).toFixed(4)})`);
@@ -1341,7 +1393,7 @@ h1, h2, p, figure { margin: 0; }
     el.spread.setAttribute('cx', ax.toFixed(1)); el.spread.setAttribute('cy', ay.toFixed(1));
     el.spread.setAttribute('r', (1350 * sp).toFixed(1));
     vis(el.spread, sp > 0 ? 1 - range(p2, .62, .68) : 0);
-    const lit = range(p2, .54, .62);
+    const lit = range(p2, .54, .62) * (1 - range(pF, .3, .85));      // S10 → S11 에서 다시 어두워진다
     if (el.light._k !== lit) { el.light._k = lit; el.light.style.opacity = lit.toFixed(3); el.logo.style.filter = lit ? `invert(${lit.toFixed(3)})` : ''; }
 
     /* ---- 밝은 바탕: 제목, 띠, 도구 화면(조사 → 검증 순으로 하나씩, 아래에서 30px. 60 ~ 100% 를 5등분) */
@@ -1482,9 +1534,19 @@ h1, h2, p, figure { margin: 0; }
       paintSteps(C2, pD, p8, 1 - range(pE, 0, .4));
     }
 
-    /* ---- S8 → S9 → S10: CASE 03(VOC 감정분석), CASE 04(배너 생성). S10 이 끝나면 고정이 풀린다 */
+    /* ---- S8 → S9 → S10: CASE 03(VOC 감정분석), CASE 04(배너 생성) */
     paintCase(C3, v, AT.s9, range(v, END.s9, AT.s10));
-    paintCase(C4, v, AT.s10, 0);
+    paintCase(C4, v, AT.s10, pF);
+
+    /* ---- S10 → S11: CASE 04 가 사라지고 바탕이 다시 어두워진 뒤, 마무리 글이 한 줄씩 아래에서 올라온다 */
+    const onF = pF > 0;
+    if (onF || el.fin._live !== false) {
+      el.fin._live = onF;
+      vis(el.fin, onF ? 1 : 0);
+      const q = range(v, AT.s11 - 12, AT.s11 + 70);
+      el.finLines.forEach((e, i) => vis(e, range(q, i * .5, .3 + i * .5)));
+      el.finRows.forEach((e, i) => fadeUp(e, range(q, .05 + i * .1, .45 + i * .1), 60));
+    }
 
     if (!hud.hidden) {
       let rest = v, name = 'end', pct = 100;
@@ -1527,12 +1589,29 @@ h1, h2, p, figure { margin: 0; }
   addEventListener('resize', measure);
 
   /* ---------------------------------------------------------------- S6 · S8 영상
-     영상 장면이 화면에 들어오면 처음부터 자동 재생(소리 없이 반복)하고, 벗어나면 멈춘다. 영상을 누르면 멈춤/재생.
+     영상 장면이 화면에 들어오면 처음부터 자동 재생(소리 없이 반복)하고, 벗어나면 멈춘다.
+     영상이나 아래 버튼을 누르면 멈춤/재생, 재생바를 누르거나 끌면 그 위치로 간다. 멈춰도 영상을 가리지 않는다(설명하면서 화면을 봐야 하므로).
      영상 파일이 없으면 자리표시만 보인다. from ~ to 는 영상 자리가 보이는 구간(vh) */
   const VIDEOS = [[C1, AT.s6 - 25, END.s6 + 20], [C2, AT.s8 - 25, END.s8 + 20]]
-    .map(([c, from, to]) => ({ box: c.video, player: c.player, from, to, live: false, ready: false, paused: false }));
+    .map(([c, from, to]) => ({ box: c.video, player: c.player, ctl: c.ctl, btn: $('.s6-btn', c.ctl), bar: $('.s6-bar', c.ctl), from, to, live: false, ready: false, paused: false, drag: false, raf: 0 }));
   const playVideo = m => { const p = m.player.play(); if (p) p.catch(() => {}); };
-  const pauseMark = (m, on) => { m.paused = on; m.box.classList.toggle('is-paused', on); };
+  const pauseMark = (m, on) => { m.paused = on; m.ctl.classList.toggle('is-paused', on); m.btn.setAttribute('aria-label', on ? '재생' : '일시정지'); };
+  const setBar = (m, p) => { if (m._p !== p) { m._p = p; m.bar.style.setProperty('--p', p.toFixed(4)); } };
+  const showTime = m => { const d = m.player.duration; if (!m.drag) setBar(m, d > 0 ? clamp(m.player.currentTime / d) : 0); };
+  /* 재생 중일 때만 프레임마다 재생바를 옮긴다(멈추면 이 반복도 멈춘다) */
+  const barLoop = m => { showTime(m); m.raf = m.player.paused ? 0 : requestAnimationFrame(() => barLoop(m)); };
+  const toggleVideo = m => {
+    if (!m.ready) return;
+    pauseMark(m, !m.paused);
+    if (m.paused) m.player.pause(); else playVideo(m);
+  };
+  const seekVideo = (m, e) => {
+    const r = m.bar.getBoundingClientRect(), d = m.player.duration;
+    if (!(d > 0) || !r.width) return;
+    const p = clamp((e.clientX - r.left) / r.width);
+    setBar(m, p);
+    m.player.currentTime = Math.min(p * d, d - .05);      // 끝에 딱 놓으면 반복이라 처음으로 넘어가 버린다
+  };
   const watchVideo = () => {
     const raw = (scrollY - introTop) / vh * 100;
     for (const m of VIDEOS) {
@@ -1546,21 +1625,26 @@ h1, h2, p, figure { margin: 0; }
   };
   for (const m of VIDEOS) {
     m.player.addEventListener('loadeddata', () => {
-      m.ready = true; m.box.classList.add('has-video');
+      m.ready = true; m.box.classList.add('has-video'); m.ctl.classList.add('is-ready');
       if (m.live && !m.paused) playVideo(m);
     });
-    m.player.addEventListener('error', () => { m.ready = false; m.box.classList.remove('has-video'); });
-    m.box.addEventListener('click', () => {
-      if (!m.ready) return;
-      pauseMark(m, !m.paused);
-      if (m.paused) m.player.pause(); else playVideo(m);
+    m.player.addEventListener('error', () => { m.ready = false; m.box.classList.remove('has-video'); m.ctl.classList.remove('is-ready'); });
+    m.player.addEventListener('play', () => { if (!m.raf) barLoop(m); });
+    for (const t of ['pause', 'seeked', 'timeupdate']) m.player.addEventListener(t, () => showTime(m));
+    m.box.addEventListener('click', () => toggleVideo(m));
+    m.btn.addEventListener('click', () => toggleVideo(m));
+    m.bar.addEventListener('pointerdown', e => {
+      if (!m.ready || e.button > 0) return;
+      e.preventDefault(); m.bar.setPointerCapture(e.pointerId); m.drag = true; seekVideo(m, e);
     });
+    m.bar.addEventListener('pointermove', e => { if (m.drag) seekVideo(m, e); });
+    for (const t of ['pointerup', 'pointercancel']) m.bar.addEventListener(t, () => { m.drag = false; showTime(m); });
   }
 
   /* ---------------------------------------------------------------- 키보드(클리커) 이동 */
   let tween = null;
   const yOf = v => introTop + v / 100 * vh;
-  const stops = () => [...new Set([...BEATS.map(yOf), ...$$('.panel').map(p => p.offsetTop)].map(Math.round))].sort((a, b) => a - b);
+  const stops = () => [...new Set(BEATS.map(yOf).map(Math.round))].sort((a, b) => a - b);
   const jump = v => { tween = null; scrollTo(0, yOf(v)); cur = tgt = v; };       // 화면이 같은 구간은 바로 건너뛴다
   const scrollToY = (to, ms) => {
     const from = scrollY, dist = Math.abs(to - from) / vh;
