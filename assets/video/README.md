@@ -17,11 +17,11 @@
 ## 원본이 .mov 일 때
 
 화면 녹화 원본(.mov)은 이 폴더에 같이 두어도 됩니다. `.mov` 파일은 GitHub 에 올라가지 않게 해 두었습니다.
-지금 들어 있는 `.mp4` 두 개는 받은 파일을 변환 없이 그대로 넣은 것입니다(3840 x 2160).
-`.mov` 만 있을 때는 아래처럼 `.mp4` 로 바꿔서 넣습니다(자르고 붙인 편집이 그대로 반영되고, 화면 크기는 2560 x 1440 으로 줄어듭니다).
+지금 들어 있는 영상분석 영상(`s6-flow-analysis.mp4`)은 받은 `.mp4` 를 변환 없이 그대로 넣은 것입니다(3840 x 2160).
+룰킷 영상(`s8-rulekit.mp4`)은 받은 파일이 컷 편집이 들어간 `.mov` 라서 아래처럼 `.mp4` 로 바꿨습니다. 자르고 붙인 편집이 그대로 반영됩니다. 크기는 줄이지 않았고, 창 바깥의 검은 여백만 잘라 3840 x 2160 으로 맞췄습니다(`crop` 값은 그 녹화의 여백 크기에 맞춘 것이라, 다른 녹화에는 빼거나 다시 맞춰야 합니다).
 
 ```
-ffmpeg -i 원본.mov -an -vf "scale=2560:1440:flags=lanczos" -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -fps_mode passthrough -movflags +faststart s6-flow-analysis.mp4
+ffmpeg -i 원본.mov -an -vf "crop=3840:2160:112:46" -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p -fps_mode passthrough -movflags +faststart s8-rulekit.mp4
 ```
 
 ## 동작
